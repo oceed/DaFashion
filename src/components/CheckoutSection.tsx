@@ -31,27 +31,27 @@ const SHIPPING_OPTIONS: {
   price: number;
   freeOver?: number;
 }[] = [
-  {
-    id: 'sameday',
-    name: 'Kilat Same-Day',
-    eta: 'Tiba hari ini (order < 15.00 WIB)',
-    price: 18000,
-    freeOver: 400000,
-  },
-  {
-    id: 'ekspres',
-    name: 'Ekspres 1–2 Hari',
-    eta: 'Estimasi besok tiba · Gratis > Rp300rb',
-    price: 12000,
-    freeOver: 300000,
-  },
-  {
-    id: 'reguler',
-    name: 'Reguler Hemat',
-    eta: 'Estimasi 2–3 hari kerja',
-    price: 9000,
-  },
-];
+    {
+      id: 'sameday',
+      name: 'Kilat Same-Day',
+      eta: 'Tiba hari ini (order < 15.00 WIB)',
+      price: 18000,
+      freeOver: 400000,
+    },
+    {
+      id: 'ekspres',
+      name: 'Ekspres 1–2 Hari',
+      eta: 'Estimasi besok tiba · Gratis > Rp300rb',
+      price: 12000,
+      freeOver: 300000,
+    },
+    {
+      id: 'reguler',
+      name: 'Reguler Hemat',
+      eta: 'Estimasi 2–3 hari kerja',
+      price: 9000,
+    },
+  ];
 
 const PAYMENT_METHODS: {
   id: PaymentMethodId;
@@ -59,10 +59,10 @@ const PAYMENT_METHODS: {
   subtitle: string;
   icon: typeof QrCode;
 }[] = [
-  { id: 'qris', name: 'QRIS Instan', subtitle: 'GoPay, OVO, Dana, m-Banking', icon: QrCode },
-  { id: 'va', name: 'Virtual Account', subtitle: 'BCA, Mandiri, BRI, BNI', icon: Building2 },
-  { id: 'cod', name: 'COD', subtitle: 'Bayar tunai saat paket tiba', icon: Banknote },
-];
+    { id: 'qris', name: 'QRIS Instan', subtitle: 'GoPay, OVO, Dana, m-Banking', icon: QrCode },
+    { id: 'va', name: 'Virtual Account', subtitle: 'BCA, Mandiri, BRI, BNI', icon: Building2 },
+    { id: 'cod', name: 'COD', subtitle: 'Bayar tunai saat paket tiba', icon: Banknote },
+  ];
 
 interface OrderConfirmation {
   orderId: string;
@@ -148,13 +148,13 @@ export function CheckoutSection({
   return (
     <section
       id="bayar"
-      className="bg-[#e8ecfb] text-[#111318] py-16 md:py-32 border-t border-[#111318]"
+      className="bg-[#e8ecfb] text-[#111318] py-14 md:py-20 lg:py-24 border-t border-[#111318]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-wrap justify-between items-end gap-5 pb-8 md:pb-10 border-b border-[#111318]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap justify-between items-end gap-5 pb-7 md:pb-9 border-b border-[#111318]">
           <div>
             <p className="font-label text-[#1f3fd1]">Pembayaran Langsung · Terverifikasi</p>
-            <h2 className="font-display mt-2.5" style={{ fontSize: 'clamp(38px, 6vw, 84px)' }}>
+            <h2 className="font-display mt-2.5" style={{ fontSize: 'clamp(32px, 4.2vw, 56px)' }}>
               Selesaikan pesanan Anda.
             </h2>
           </div>
@@ -350,17 +350,15 @@ export function CheckoutSection({
                         key={opt.id}
                         type="button"
                         onClick={() => setShippingId(opt.id)}
-                        className={`w-full text-left p-3.5 md:p-4 border flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                          active
+                        className={`w-full text-left p-3.5 md:p-4 border flex items-center justify-between gap-3 transition-colors cursor-pointer ${active
                             ? 'border-[#1f3fd1] bg-[#e8ecfb]/60'
                             : 'border-[#111318]/20 hover:border-[#111318]'
-                        }`}
+                          }`}
                       >
                         <div className="flex items-start gap-3">
                           <Truck
-                            className={`w-4 h-4 mt-0.5 shrink-0 ${
-                              active ? 'text-[#1f3fd1]' : 'text-[#4a4f5c]'
-                            }`}
+                            className={`w-4 h-4 mt-0.5 shrink-0 ${active ? 'text-[#1f3fd1]' : 'text-[#4a4f5c]'
+                              }`}
                           />
                           <div>
                             <p className="font-medium text-sm">{opt.name}</p>
@@ -396,18 +394,16 @@ export function CheckoutSection({
                         key={pm.id}
                         type="button"
                         onClick={() => setPaymentId(pm.id)}
-                        className={`text-left p-3 md:p-4 border transition-colors cursor-pointer ${
-                          active
+                        className={`text-left p-3 md:p-4 border transition-colors cursor-pointer ${active
                             ? 'border-[#1f3fd1] bg-[#111318] text-[#fbfbf7]'
                             : 'border-[#111318]/20 hover:border-[#111318]'
-                        }`}
+                          }`}
                       >
                         <Icon className={`w-4 h-4 md:w-5 md:h-5 ${active ? 'text-[#8fa3ff]' : 'text-[#1f3fd1]'}`} />
                         <p className="mt-2.5 font-medium text-xs md:text-sm leading-tight">{pm.name}</p>
                         <p
-                          className={`hidden sm:block text-[11px] mt-1 leading-snug ${
-                            active ? 'text-[#c8ccd6]' : 'text-[#4a4f5c]'
-                          }`}
+                          className={`hidden sm:block text-[11px] mt-1 leading-snug ${active ? 'text-[#c8ccd6]' : 'text-[#4a4f5c]'
+                            }`}
                         >
                           {pm.subtitle}
                         </p>

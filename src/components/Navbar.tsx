@@ -16,7 +16,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
 
   return (
     <nav className="sticky top-0 z-40 bg-[#fbfbf7]/95 backdrop-blur-md text-[#111318] border-b border-[#111318]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2.5 group">
           <svg
             viewBox="0 0 32 32"
