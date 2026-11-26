@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #fbfbf7;
+    --ink: #111318;
+    --cobalt: #1f3fd1;
+    --cobalt-dark: #1630a8;
+    --cobalt-wash: #e8ecfb;
+    --cobalt-line: #c9d2f6;
+    --muted: #4a4f5c;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Bodoni Moda", "Didot", "Bodoni 72", "Bodoni MT", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.font-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tabular-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding for iOS/mobile app feel */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Signature editorial marquee */
+@keyframes editorial-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow rotating editorial reticle */
+@keyframes editorial-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+.animate-reticle {
+  transform-origin: 50% 50%;
+  animation: editorial-turn 20s ease-in-out infinite alternate;
+}
+
+/* Editorial link underline reveal */
+.editorial-link {
+  background-image: linear-gradient(#1f3fd1, #1f3fd1);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0, 1), color 0.3s ease;
+}
+
+.editorial-link:hover {
+  background-size: 100% 1px;
+  color: #1f3fd1;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fbfbf7;
+}
+::-webkit-scrollbar-thumb {
+  background: #111318;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-reticle {
+    animation: none !important;
+  }
+}
